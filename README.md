@@ -1,16 +1,54 @@
-# React + Vite
+# React Product Table (Infinite Scroll)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, lightweight React application that fetches product data from an API and displays it in an interactive table. The project focuses on performance (infinite scroll) and mobile responsiveness (sticky columns) without using any third-party UI libraries.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
+**[frontend-assignment-seven-pearl.vercel.app](https://frontend-assignment-seven-pearl.vercel.app/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
+* **Infinite Scrolling:** Automatically loads more products as you scroll down, using the `IntersectionObserver` API for performance.
+* **Responsive Design:** The table supports horizontal scrolling on mobile devices while keeping the "Title" column sticky (fixed) for better readability.
+* **Editable Titles:** Users can click and edit product titles directly in the table (local state update).
+* **Zero Dependencies:** Built with pure CSS and React—no Bootstrap, Tailwind, or Material UI.
+* **Dark Aesthetic:** Uses a custom "Deep Slate" color palette for a modern, professional look.
 
-## React Compiler
+## 🛠️ Tech Stack
+* **Framework:** React.js (Vite)
+* **Styling:** CSS3 (Custom Grid & Flexbox)
+* **API:** [DummyJSON](https://dummyjson.com/)
+* **Hosting:** Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Installation & Run Locally
 
-## Expanding the ESLint configuration
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/harshtadas8/frontend-assignment.git](https://github.com/harshtadas8/frontend-assignment.git)
+    ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2.  **Navigate to the project folder:**
+    ```bash
+    cd frontend-assignment
+    ```
+
+3.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+4.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+
+5.  Open `http://localhost:5173` in your browser.
+
+## 📂 Project Structure
+```text
+├── src
+│   ├── components
+│   │   ├── Row.jsx       # Individual table row (handles editing)
+│   │   └── Table.jsx     # Table container (handles scrolling)
+│   ├── App.jsx           # Main logic (API fetching & State)
+│   ├── App.css           # Global styling & Responsive logic
+│   └── main.jsx          # React entry point
+└── README.md
