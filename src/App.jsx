@@ -9,21 +9,18 @@ function App() {
   const [end, setEnd] = useState(false);
   
   const getData = () => {
-    // dont fetch if loading or done
     if (!loading && !end) {
       setLoading(true);
       
       console.log("getting data... " + skip);
 
-      // hardcoded limit for now
       let url = "https://dummyjson.com/products?limit=10&skip=" + skip;
 
       fetch(url)
         .then((res) => res.json())
         .then((res) => {
           if (res.products && res.products.length > 0) {
-            
-            // add new stuff to old stuff
+          
             let temp = [...items, ...res.products];
             setItems(temp);
 
@@ -42,7 +39,7 @@ function App() {
     }
   };
 
-  // load data when skip changes
+
   useEffect(() => {
     getData();
   }, [skip]);

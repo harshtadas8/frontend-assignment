@@ -5,10 +5,8 @@ const ProductTable = ({ list, nextFunc }) => {
   const sentinelRef = useRef(null);
 
   useEffect(() => {
-    // defined callback outside
     const handleIntersect = (entries) => {
       const entry = entries[0];
-      // checking intersectionRatio is less common than isIntersecting
       if (entry.intersectionRatio > 0) {
         nextFunc();
       }
@@ -44,7 +42,7 @@ const ProductTable = ({ list, nextFunc }) => {
         </tbody>
       </table>
       
-      {/* Sentinel div */}
+      
       <div ref={sentinelRef} style={{ height: "20px", marginTop: "10px" }}></div>
     </div>
   );
